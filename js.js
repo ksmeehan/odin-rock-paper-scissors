@@ -1,4 +1,5 @@
-console.log("Js file connected...")
+console.log("to play this game, write `playGame()` into the console.")
+
 
 function getComputerChoice(){
     let c = Math.floor(Math.random()*3)
