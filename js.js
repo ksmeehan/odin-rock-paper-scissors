@@ -44,6 +44,26 @@ function roundMessage(round){
 
 }
 
+document.querySelector("#choiceBtns").addEventListener("click", (event)=>{
+    let playerSelection = null;
+
+    switch(event.target.id){
+        case "rock":
+            playerSelection = "rock";
+            break;
+        case "paper":
+            playerSelection = "paper"
+            break;
+        case "scissors":
+            playerSelection = "scissors"
+            break;
+        default:
+            console.log("no button was clicked");
+    }
+    console.log(playerSelection);
+
+})
+
 function playGame() {
     console.log("let the game begin!");
 
