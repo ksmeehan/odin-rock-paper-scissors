@@ -59,22 +59,22 @@ document.querySelector("#choiceBtns").addEventListener("click", (event)=>{
 
 })
 
-function playGame() {
-    console.log("let the game begin!");
+// function playGame() {
+//     console.log("let the game begin!");
 
-    playRound();
+//     playRound();
     
-    console.log(
-        `\nFinal scores: Computer: ${computerScore}
-                 human: ${humanScore}`);
+//     console.log(
+//         `\nFinal scores: Computer: ${computerScore}
+//                  human: ${humanScore}`);
 
-    if (computerScore === humanScore){
-        console.log("You tied the game!")
-        }
-        else {
-            console.log((computerScore > humanScore) ? "Computer won!" : "You won!");
-        }
-}
+//     if (computerScore === humanScore){
+//         console.log("You tied the game!")
+//         }
+//         else {
+//             console.log((computerScore > humanScore) ? "Computer won!" : "You won!");
+//         }
+// }
 
 function beats(c){
     if(c === "ROCK") return "PAPER";
