@@ -9,17 +9,11 @@ function getComputerChoice(){
     if (c === 2) return "SCISSORS";
 }
 
-function getHumanChoice(){
-    let c = prompt("rock, paper or scissors?");
-    return c.toUpperCase();
-}
-
 humanScore = 0;
 computerScore = 0;
 
-function playRound() {
+function playRound(humChoice) {
     let comChoice = getComputerChoice();
-    let humChoice = getHumanChoice();
 
     console.log(`      your selection: ${humChoice}`);
     console.log(`computer's selection: ${comChoice}`);
@@ -49,18 +43,19 @@ document.querySelector("#choiceBtns").addEventListener("click", (event)=>{
 
     switch(event.target.id){
         case "rock":
-            playerSelection = "rock";
+            playerSelection = "ROCK";
             break;
         case "paper":
-            playerSelection = "paper"
+            playerSelection = "PAPER"
             break;
         case "scissors":
-            playerSelection = "scissors"
+            playerSelection = "SCISSORS"
             break;
         default:
             console.log("no button was clicked");
     }
     console.log(playerSelection);
+    playRound(playerSelection);
 
 })
 
