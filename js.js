@@ -12,7 +12,10 @@ function getComputerChoice(){
 humanScore = 0;
 computerScore = 0;
 
+
 function playRound(humChoice) {
+    if(humanScore >= 5 || computerScore >= 5) return false; // game is over
+
     let comChoice = getComputerChoice();
 
     document.querySelector("#humChoice").textContent = humChoice;
@@ -34,6 +37,20 @@ function playRound(humChoice) {
 
     computerWinsBox.textContent = computerScore;
     humanWinsBox.textContent = humanScore;
+
+    if(computerScore === 5 || humanScore === 5){
+        
+        if(computerScore >= 5){
+            document.querySelector("#heroMsg").textContent = "GAME OVER!";
+            document.querySelector("#winMsg").textContent = `Computer Wins 5 - ${humanScore}`;
+        } else {
+            document.querySelector("#heroMsg").textContent = "YOU WON!";
+            document.querySelector("#winMsg").textContent = `You Win 5 - ${computerScore}`;
+        }
+    }
+
+    return true;
+
 }
 
 function roundMessage(round){
