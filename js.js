@@ -47,10 +47,8 @@ function roundMessage(round){
 function playGame() {
     console.log("let the game begin!");
 
-    for (let round = 0; round < 5; round ++){
-        console.log(roundMessage(round+1));
-        playRound();
-    }
+    playRound();
+    
     console.log(
         `\nFinal scores: Computer: ${computerScore}
                  human: ${humanScore}`);
