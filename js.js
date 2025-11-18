@@ -1,6 +1,3 @@
-console.log("to play this game, write `playGame()` into the console.")
-
-
 function getComputerChoice(){
     let c = Math.floor(Math.random()*3)
 
@@ -53,15 +50,6 @@ function playRound(humChoice) {
 
 }
 
-function roundMessage(round){
-    if(round===1) return "\nFirst Round";
-    if(round===2) return "\nSecond Round";
-    if(round===3) return "\nThird Round";
-    if(round===4) return "\nPenultimate Round";
-    if(round===5) return "\nFinal Round";
-
-}
-
 document.querySelector("#choiceBtns").addEventListener("click", (event)=>{
     let playerSelection = null;
 
@@ -82,23 +70,6 @@ document.querySelector("#choiceBtns").addEventListener("click", (event)=>{
     playRound(playerSelection);
 
 })
-
-// function playGame() {
-//     console.log("let the game begin!");
-
-//     playRound();
-    
-//     console.log(
-//         `\nFinal scores: Computer: ${computerScore}
-//                  human: ${humanScore}`);
-
-//     if (computerScore === humanScore){
-//         console.log("You tied the game!")
-//         }
-//         else {
-//             console.log((computerScore > humanScore) ? "Computer won!" : "You won!");
-//         }
-// }
 
 function beats(c){
     if(c === "ROCK") return "PAPER";
