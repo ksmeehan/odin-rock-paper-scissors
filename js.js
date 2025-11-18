@@ -15,18 +15,25 @@ computerScore = 0;
 function playRound(humChoice) {
     let comChoice = getComputerChoice();
 
-    console.log(`      your selection: ${humChoice}`);
-    console.log(`computer's selection: ${comChoice}`);
+    document.querySelector("#humChoice").textContent = humChoice;
+    document.querySelector("#comChoice").textContent = comChoice;
+
+    winnerMsgBox = document.querySelector("#roundWinnerMsg");
+    humanWinsBox = document.querySelector("#humanWins");
+    computerWinsBox = document.querySelector("#computerWins");
 
     if(comChoice === beats(humChoice)){
-        console.log(`${comChoice} beats ${humChoice}: computer wins!`);
+        winnerMsgBox.textContent = `${comChoice} beats ${humChoice}: computer wins!`;
         computerScore++;
     } else if (humChoice === beats(comChoice)){
-        console.log(`${humChoice} beats ${comChoice}! you win!`);
+        winnerMsgBox.textContent = `${humChoice} beats ${comChoice}! you win!`
         humanScore++;
     } else {
-        console.log("it's a tie!")
+        winnerMsgBox.textContent = `Everyone picked ${comChoice}! It's a TIE!`
     }
+
+    computerWinsBox.textContent = computerScore;
+    humanWinsBox.textContent = humanScore;
 }
 
 function roundMessage(round){
